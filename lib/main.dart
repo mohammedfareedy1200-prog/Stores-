@@ -27,13 +27,15 @@ class LedgerScreen extends StatefulWidget {
 }
 
 class _LedgerScreenState extends State<LedgerScreen> {
-  final List> _entries = [];
+  final List<dynamic> _entries = [];
   final _titleController = TextEditingController();
   final _amountController = TextEditingController();
   bool _isIncome = true;
 
-  double get _balance => _entries.fold(
-      0.0, (sum, item) => sum + (item['isIncome'] ? item['amount'] : -item['amount']));
+  double get _balance => _entries.fold<double>(0.0, (sum, item) {
+        final amount = (item['amount'] as num).toDouble();
+        return sum + (item['isIncome'] == true ? amount : -amount);
+      });
 
   void _addEntry() {
     final title = _titleController.text.trim();
@@ -119,17 +121,18 @@ class _LedgerScreenState extends State<LedgerScreen> {
                 itemCount: _entries.length,
                 itemBuilder: (context, index) {
                   final item = _entries[index];
+                  final isIncome = item['isIncome'] == true;
                   return ListTile(
                     leading: Icon(
-                      item['isIncome'] ? Icons.arrow_downward : Icons.arrow_upward,
-                      color: item['isIncome'] ? Colors.green : Colors.red,
+                      isIncome ? Icons.arrow_downward : Icons.arrow_upward,
+                      color: isIncome ? Colors.green : Colors.red,
                     ),
-                    title: Text(item['title']),
+                    title: Text(item['title'].toString()),
                     trailing: Text(
-                      '${item['isIncome'] ? '+' : '-'}${item['amount']}',
+                      '${isIncome ? '+' : '-'}${item['amount']}',
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
-                        color: item['isIncome'] ? Colors.green : Colors.red,
+                        color: isIncome ? Colors.green : Colors.red,
                       ),
                     ),
                   );
