@@ -64,7 +64,7 @@ class _LedgerScreenState extends State<LedgerScreen> {
                   children: [
                     const Text('الرصيد الحالي:', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                     Text(
-                      '${_balance.toStringAsFixed(2)}',
+                      _balance.toStringAsFixed(2),
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
